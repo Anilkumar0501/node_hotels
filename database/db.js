@@ -1,7 +1,8 @@
 import mongoose from "mongoose"
 // Define mongodb connection URL
 
-const mongoURL='mongodb://localhost:27017/hotels'   //hotels is a database
+// const mongoURL='mongodb://localhost:27017/hotels'   //hotels is a database
+const mongoURL='mongodb+srv://4nonymouscode_db_user:eYXnPTfIBFpfZJ9X@hotels.wpg0ey9.mongodb.net/'   //hotels is a database
 
 // setup mongodb connection   ???  Connection object maintain krta hai
 mongoose.connect(mongoURL)
@@ -23,7 +24,7 @@ db.on('disconnected',()=>{
     console.log('mongodb disconnected')
 })
 
-//  Export the Database Connection
+//  Export the Database Connection to anil
 
 export default db;
 
