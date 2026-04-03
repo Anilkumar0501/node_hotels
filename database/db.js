@@ -1,0 +1,35 @@
+import mongoose from "mongoose"
+// Define mongodb connection URL
+
+const mongoURL='mongodb://localhost:27017/hotels'   //hotels is a database
+
+// setup mongodb connection   ???  Connection object maintain krta hai
+mongoose.connect(mongoURL)
+
+// Mongoose  maintain a default connection object  repersent the mongodb connection
+
+const db=mongoose.connection;
+
+// Define Event listener
+
+db.on('connected',()=>{
+    console.log("connected to mongodb server")
+});
+db.on('error',(error)=>{
+console.log('mongodb connect error',error)
+});
+
+db.on('disconnected',()=>{
+    console.log('mongodb disconnected')
+})
+
+//  Export the Database Connection
+
+export default db;
+
+
+
+
+
+
+
